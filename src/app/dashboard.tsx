@@ -89,7 +89,7 @@ export default function Dashboard() {
         {/* BOTÓN FLOTANTE */}
         <TouchableOpacity 
           style={styles.fab}
-          onPress={() => router.push('/publicar')} // Esta línea hace la magia de enrutamiento
+          onPress={() => router.push('/publicar')}
         >
           <Text style={styles.fabText}>+ Publicar</Text>
         </TouchableOpacity>
@@ -98,11 +98,10 @@ export default function Dashboard() {
   );
 }
 
-// ESTILOS DE LA APLICACIÓN
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f4f6f0',
+    backgroundColor: '#F9F6F0', // Crema Suave
   },
   container: {
     flex: 1,
@@ -114,85 +113,98 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#2e7d32', 
+    backgroundColor: '#3A5A40', // Verde Olivo
     padding: 15,
+    paddingTop: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: '#2D4632',
   },
   headerTitle: {
-    color: 'white',
+    color: '#FFFFFF',
     fontSize: 22,
-    fontWeight: 'bold',
+    fontFamily: 'Inter_700Bold',
   },
   logoutButton: {
     paddingVertical: 6,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: 'rgba(255, 255, 255, 0.15)', 
     borderRadius: 8,
   },
   logoutText: {
-    color: 'white',
-    fontWeight: 'bold',
+    color: '#FFFFFF',
+    fontFamily: 'Inter_700Bold',
   },
   listContainer: {
     padding: 15,
-    paddingBottom: 100, // Espacio para que el botón flotante no tape el último elemento
+    paddingBottom: 100, 
   },
   card: {
-    backgroundColor: 'white',
-    borderRadius: 10,
-    padding: 15,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    padding: 18,
     marginBottom: 15,
+    shadowColor: '#000', 
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 5,
+    elevation: 3, 
     borderWidth: 1,
-    borderColor: '#e0e0e0',
+    borderColor: '#EAE6DF',
   },
   productTitle: {
     fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 5,
+    fontFamily: 'Inter_900Black',
+    color: '#1A2421', // Carbón
+    marginBottom: 8,
   },
   productInfo: {
     fontSize: 14,
-    color: '#666',
-    marginBottom: 10,
+    fontFamily: 'Inter_400Regular',
+    color: '#555555',
+    marginBottom: 12,
   },
   offerContainer: {
-    backgroundColor: '#e8f5e9',
-    padding: 10,
-    borderRadius: 5,
+    backgroundColor: '#FFF4E6', // Naranja tostado muy claro
+    padding: 12,
+    borderRadius: 8,
     marginBottom: 15,
+    borderLeftWidth: 4,
+    borderLeftColor: '#D45D3D', // Acento Terracota
   },
   offerText: {
-    color: '#2e7d32',
-    fontWeight: 'bold',
+    color: '#D45D3D', // Terracota
+    fontFamily: 'Inter_700Bold',
+    fontSize: 14,
   },
   contactButton: {
-    backgroundColor: '#7cb342',
+    backgroundColor: '#3A5A40', // Verde Olivo para el botón de contacto
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
   },
   contactButtonText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 16,
+    color: '#FFFFFF', 
+    fontFamily: 'Inter_700Bold',
+    fontSize: 15,
+    letterSpacing: 0.5,
   },
   fab: {
     position: 'absolute',
     bottom: 30,
     right: 20,
-    backgroundColor: '#e65100',
+    backgroundColor: '#D45D3D', // Terracota para el botón de publicar
     paddingVertical: 15,
     paddingHorizontal: 25,
     borderRadius: 30,
-    elevation: 5, 
+    elevation: 6, 
     shadowColor: '#000', 
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
   },
   fabText: {
-    color: 'white',
-    fontWeight: 'bold',
+    color: '#FFFFFF', 
+    fontFamily: 'Inter_900Black',
     fontSize: 16,
   }
 });

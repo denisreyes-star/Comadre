@@ -1,145 +1,108 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
-import { SafeAreaView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-export default function Publicar() {
-  // Estados para guardar lo que la usuaria escribe
-  const [producto, setProducto] = useState('');
-  const [oferta, setOferta] = useState('');
+export default function PublicarArticulo() {
+  const [nombre, setNombre] = useState('');
+  const [descripcion, setDescripcion] = useState('');
+  const [categoria, setCategoria] = useState('');
 
   const manejarPublicacion = () => {
-    // Aquí en el futuro se conectaría con la base de datos (Firebase, Supabase, etc.)
-    alert(`¡Listo! "${producto}" se publicaría en el mercado.`);
-    
-    // Regresamos automáticamente a la pantalla del mercado
-    router.back(); 
+    if (!nombre || !descripcion || !categoria) {
+      Alert.alert("Error", "Por favor llena todos los campos.");
+      return;
+    }
+    console.log("Nuevo artículo para trueque:", { nombre, descripcion, categoria });
+    Alert.alert("¡Éxito!", "Tu artículo ha sido publicado para trueque.");
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
-        
-        {/* ENCABEZADO CON BOTÓN DE REGRESO */}
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>Nueva Publicación</Text>
-          <TouchableOpacity 
-            style={styles.backButton} 
-            onPress={() => router.back()} // Nos devuelve a la pantalla anterior
-          >
-            <Text style={styles.backText}>Cancelar</Text>
-          </TouchableOpacity>
-        </View>
+    <View style={styles.container}>
+      <Text style={styles.titulo}>Publicar artículo</Text>
+      
+      <Text style={styles.label}>¿Qué artículo ofreces?</Text>
+      <TextInput 
+        style={styles.input} 
+        placeholder="Ej. 2 libras de frijoles" 
+        placeholderTextColor="#888"
+        value={nombre}
+        onChangeText={setNombre}
+      />
 
-        {/* FORMULARIO */}
-        <View style={styles.formContainer}>
-          <Text style={styles.instructionText}>
-            Llena los datos para ofrecer tus productos a la comunidad.
-          </Text>
+      <Text style={styles.label}>Descripción y estado</Text>
+      <TextInput 
+        style={[styles.input, styles.textArea]} 
+        placeholder="Describe el estado..." 
+        placeholderTextColor="#888"
+        value={descripcion}
+        onChangeText={setDescripcion}
+        multiline
+      />
 
-          <Text style={styles.label}>¿Qué vas a ofrecer?</Text>
-          <TextInput 
-            style={styles.input} 
-            placeholder="Ej. Frijoles, Maíz, Huevos..." 
-            value={producto}
-            onChangeText={setProducto}
-          />
+      <Text style={styles.label}>Categoría</Text>
+      <TextInput 
+        style={styles.input} 
+        placeholder="Ej. Alimentos, Ropa, Herramientas..." 
+        placeholderTextColor="#888"
+        value={categoria}
+        onChangeText={setCategoria}
+      />
 
-          <Text style={styles.label}>¿Qué buscas a cambio? (Trueque o Venta)</Text>
-          <TextInput 
-            style={styles.input} 
-            placeholder="Ej. Busco azúcar, aceite, o gallinas..." 
-            value={oferta}
-            onChangeText={setOferta}
-            multiline // Permite escribir varias líneas
-            numberOfLines={3}
-          />
-
-          <TouchableOpacity 
-            style={styles.submitButton} 
-            onPress={manejarPublicacion}
-          >
-            <Text style={styles.submitButtonText}>Publicar en el Mercado</Text>
-          </TouchableOpacity>
-        </View>
-
-      </View>
-    </SafeAreaView>
+      <TouchableOpacity style={styles.boton} onPress={manejarPublicacion}>
+        <Text style={styles.textoBoton}>PUBLICAR PARA TRUEQUE</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
-// ESTILOS (Manteniendo la coherencia visual)
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#f4f6f0',
-  },
   container: {
-    flex: 1,
-    width: '100%',
-    maxWidth: 800, 
-    alignSelf: 'center', 
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    backgroundColor: '#2e7d32', 
-    padding: 15,
-  },
-  headerTitle: {
-    color: 'white',
-    fontSize: 22,
-    fontWeight: 'bold',
-  },
-  backButton: {
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    backgroundColor: 'rgba(0,0,0,0.2)',
-    borderRadius: 8,
-  },
-  backText: {
-    color: 'white',
-    fontWeight: 'bold',
-  },
-  formContainer: {
     padding: 20,
-    backgroundColor: 'white',
-    margin: 15,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
+    flex: 1,
+    backgroundColor: '#F9F6F0', // Crema Suave del dashboard
   },
-  instructionText: {
-    fontSize: 16,
-    color: '#555',
-    marginBottom: 25,
+  titulo: {
+    fontSize: 24,
+    fontFamily: 'Inter_900Black',
+    marginBottom: 20,
+    color: '#3A5A40', // Verde Olivo
   },
   label: {
     fontSize: 16,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 8,
+    marginBottom: 5,
+    fontFamily: 'Inter_700Bold',
+    color: '#1A2421', // Carbón para lectura perfecta
   },
   input: {
-    backgroundColor: '#f9f9f9',
+    fontFamily: 'Inter_400Regular',
     borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    borderColor: '#EAE6DF',
+    backgroundColor: '#FFFFFF',
     padding: 12,
-    fontSize: 16,
-    marginBottom: 20,
-    textAlignVertical: 'top', // Para que el texto multilínea empiece arriba
+    marginBottom: 15,
+    borderRadius: 8,
+    color: '#1A2421',
+    fontSize: 15,
   },
-  submitButton: {
-    backgroundColor: '#e65100', // El mismo naranja de tu botón flotante
+  textArea: {
+    height: 80,
+    textAlignVertical: 'top',
+  },
+  boton: {
+    backgroundColor: '#D45D3D', // Terracota para el llamado a la acción
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
     marginTop: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  submitButtonText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 18,
+  textoBoton: {
+    color: '#FFFFFF',
+    fontFamily: 'Inter_700Bold',
+    fontSize: 16,
+    letterSpacing: 0.5,
   }
 });
