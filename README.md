@@ -1,56 +1,25 @@
-# Welcome to your Expo app 👋
+# Comadre
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Descripción General
+Comadre es una aplicación móvil diseñada para empoderar a mujeres en zonas rurales mediante una red de intercambio. La plataforma permite a las usuarias que cuentan con teléfonos inteligentes realizar trueques directos de bienes y artículos de necesidad básica entre ellas mismas, fomentando la economía solidaria y facilitando el acceso a recursos sin intermediarios.
 
-## Get started
+## Tecnologías Utilizadas
+*   **Lenguajes:** TypeScript, JavaScript y CSS.
+*   **Entorno y Configuración:** Proyecto basado en el ecosistema Node.js (gestión mediante `package.json` y tipado estricto con `tsconfig.json`), estructurado para desarrollo de aplicaciones (evidenciado por la presencia de `app.json`, archivo de configuración estándar en entornos móviles como React Native con Expo).
 
-1. Install dependencies
+## Instalación Básica y Ejecución del Sistema
 
-   ```bash
-   npm install
-   ```
+1. Clonar el repositorio en tu máquina local:
+   `git clone https://github.com/denisreyes-star/Comadre.git`
+2. Ingresar al directorio principal del proyecto:
+   `cd Comadre`
+3. Instalar todas las dependencias:
+   `npm install`
+4. Ejecutar el sistema en entorno de desarrollo:
+   `npm start`
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Seguridad y Roles del Sistema
+Para garantizar el control de acceso y las buenas prácticas, el sistema define los siguientes permisos:
+*   **Admin:** Gestión global de la plataforma, usuarios y moderación del catálogo de trueques.
+*   **Usuario:** Perfil estándar para las mujeres de la comunidad que publican artículos y gestionan sus intercambios.
+*   **Auditor:** Perfil de supervisión para la revisión de métricas, registros y transparencia de la plataforma.
